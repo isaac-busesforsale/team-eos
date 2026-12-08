@@ -112,6 +112,50 @@ export async function ensureIntegrationDefaults(): Promise<void> {
   }
 }
 
+async function workspaceIsEmpty(): Promise<boolean> {
+  const rows = await sql<{ n: string }>(
+    `select (
+       (select count(*) from rocks) +
+       (select count(*) from scorecard_metrics) +
+       (select count(*) from vto)
+     )::text as n`,
+  );
+  return Number(rows[0]?.n ?? 0) === 0;
+}
+
+async function sampleDataAlreadyLoaded(): Promise<boolean> {
+  const rows = await sql<{ settings: { loaded?: boolean } }>(
+    `select settings from integration_configs where provider = 'sample_data'`,
+  );
+  return rows[0]?.settings?.loaded === true;
+}
+
+async function markSampleDataLoaded(): Promise<void> {
+  await sql(
+    `insert into integration_configs (provider, settings)
+     values ('sample_data', '{"loaded":true}'::jsonb)
+     on conflict (provider) do update
+       set settings = excluded.settings, updated_at = now()`,
+  );
+}
+
+let sampleLoad: Promise<void> | null = null;
+
+/** Load the BusesForSale tracker the first time the workspace is opened. A later reset stays empty. */
+export async function ensureSampleData(): Promise<void> {
+  if (await sampleDataAlreadyLoaded()) return;
+  if (!sampleLoad) {
+    sampleLoad = (async () => {
+      if (await sampleDataAlreadyLoaded()) return;
+      if (await workspaceIsEmpty()) await seedSampleData();
+      await markSampleDataLoaded();
+    })().finally(() => {
+      sampleLoad = null;
+    });
+  }
+  await sampleLoad;
+}
+
 export async function resetAllData(): Promise<void> {
   await sql("delete from coach_messages");
   await sql("delete from l10_prep_briefs");
@@ -129,6 +173,12 @@ export async function resetAllData(): Promise<void> {
   await sql("delete from vto");
   await sql("delete from team_members where sub is null");
   await ensureIntegrationDefaults();
+  await sql(
+    `insert into integration_configs (provider, settings)
+     values ('sample_data', '{"loaded":true}'::jsonb)
+     on conflict (provider) do update
+       set settings = excluded.settings, updated_at = now()`,
+  );
 }
 
 export async function seedSampleData(): Promise<{ seeded: boolean }> {
