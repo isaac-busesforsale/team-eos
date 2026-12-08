@@ -137,11 +137,12 @@ export async function seedSampleData(): Promise<{ seeded: boolean }> {
   const weeks = getRecentWeekStarts(13);
 
   const memberSeeds = [
-    { name: "Alex Rivera", email: "alex@example.com", role_title: "Visionary / CEO" },
-    { name: "Jordan Kim", email: "jordan@example.com", role_title: "Integrator / COO" },
-    { name: "Sam Patel", email: "sam@example.com", role_title: "VP Engineering" },
-    { name: "Maya Chen", email: "maya@example.com", role_title: "Head of Growth" },
-    { name: "Taylor Brooks", email: "taylor@example.com", role_title: "Head of Finance & Ops" },
+    { name: "Isaac", email: "isaac@busesforsale.com", role_title: "Visionary / Interim Integrator" },
+    { name: "George", email: "george@busesforsale.com", role_title: "Sales" },
+    { name: "Corey", email: "corey@busesforsale.com", role_title: "Marketing" },
+    { name: "Darius", email: "darius@busesforsale.com", role_title: "Operations" },
+    { name: "Neal", email: "neal@busesforsale.com", role_title: "Technology" },
+    { name: "Sal", email: "sal@busesforsale.com", role_title: "Sales Manager" },
   ];
 
   const memberIds: number[] = [];
@@ -152,14 +153,14 @@ export async function seedSampleData(): Promise<{ seeded: boolean }> {
     );
     memberIds.push(rows[0].id);
   }
-  const [alex, jordan, sam, maya, taylor] = memberIds;
+  const [isaac, george, corey, darius, neal, sal] = memberIds;
 
   // V/TO
   await sql(
     `insert into vto (
       id, company_name, core_values, core_focus_purpose, core_focus_niche,
       ten_year_target, marketing_strategy, three_year_picture, one_year_plan, updated_by
-    ) values (1, $1, $2::jsonb, $3, $4, $5, $6::jsonb, $7::jsonb, $8::jsonb, 'Sample Seed')
+    ) values (1, $1, $2::jsonb, $3, $4, $5, $6::jsonb, $7::jsonb, $8::jsonb, 'Google Sheet Seed')
     on conflict (id) do update set
       company_name = excluded.company_name,
       core_values = excluded.core_values,
@@ -171,65 +172,66 @@ export async function seedSampleData(): Promise<{ seeded: boolean }> {
       one_year_plan = excluded.one_year_plan,
       updated_at = now()`,
     [
-      "Acme Co (Sample EOS Data)",
+      "BusesForSale.com",
       JSON.stringify([
-        { name: "Extreme Ownership", description: "We own outcomes end-to-end without blame." },
-        { name: "Bias for Clarity", description: "Simple, written decisions beat vague consensus." },
-        { name: "Customer Obsession", description: "Every Rock ties back to real customer impact." },
-        { name: "High-Trust Candor", description: "Surface issues fast, debate honestly, commit fully." },
+        { name: "Drive", description: "Push through obstacles and own outcomes end-to-end." },
+        { name: "Reliability", description: "Follow through on commitments to teammates and bus buyers." },
+        { name: "Execution", description: "Turn plans into measurable weekly traction." },
+        { name: "Accountability", description: "Own your seat, your number, and your 7-day to-dos." },
+        { name: "Mastery", description: "Continuously sharpen our craft in buying, merchandising, and selling buses." },
       ]),
-      "Help ambitious teams operate with calm, compounding clarity.",
-      "AI-native operational software for high-growth B2B teams.",
-      "$100M ARR powering 10,000 leadership teams globally by 2036.",
+      "Make buying and selling commercial buses simple, transparent, and trustworthy.",
+      "Commercial and specialty used bus marketplace and dealership.",
+      "The #1 trusted marketplace for buying, financing, and selling commercial buses in North America.",
       JSON.stringify({
-        targetMarket: "Series A–C B2B SaaS & services teams (25–300 employees) running on EOS.",
+        targetMarket: "Fleet operators, churches, schools, shuttle services, and commercial bus buyers nationwide.",
         threeUniques: [
-          "Live sync with Slack, Granola, and Google Sheets — zero manual status chasing",
-          "AI L10 Prep that surfaces real anomalies before the meeting starts",
-          "Built for leadership teams who want speed over bloated enterprise software",
+          "Nationwide curated inventory with transparent inspection and merchandising standards",
+          "Irresistible offers including warrantied bus options for buyer peace of mind",
+          "In-house financing and dedicated multi-bus fleet advisory",
         ],
-        provenProcess: "1. Focus Day Import -> 2. Weekly L10 Cadence -> 3. 90-Day Rock Execution -> 4. Quarterly Health Review",
-        guarantee: "90% on-time L10 prep and measurable Rock clarity within 30 days.",
+        provenProcess: "1. Discovery & Need Match -> 2. First Inventory Proposal -> 3. Inspection & Warranty/Financing -> 4. Delivery & Post-Sale Follow-Up",
+        guarantee: "Transparent condition reporting and warrantied options on qualifying inventory (to be finalized Jan 6).",
       }),
       JSON.stringify({
         futureDate: "2029-12-31",
-        revenue: "$24M ARR",
-        profit: "20% EBITDA",
-        measurables: "1,200 active teams, <4% annual logo churn, NPS > 65",
+        revenue: "To be finalized at Vision Building Part 2 (Jan 6-7)",
+        profit: "Expanding gross margin via buy-box discipline and in-house financing",
+        measurables: "Fast-turning sales-ready inventory, repeat fleet buyers, and high-trust NPS",
         whatDoesItLookLike: [
-          "Category leader for AI-assisted team operating systems",
-          "Self-serve onboarding converts 35% of trials to paid teams",
-          "Leadership team runs fully autonomous quarterly planning",
+          "Dedicated Vehicle Acquisition and Financing & Capital leadership seats",
+          "Fast, high-converting website with Sell Your Bus marketplace",
+          "Single source of truth across HubSpot, Micro21, and Nine-Signal Scorecard",
         ],
       }),
       JSON.stringify({
         futureDate: "2027-12-31",
-        revenue: "$6M ARR",
-        profit: "Break-even / Cash-flow positive",
-        measurables: "300 active teams, 95% weekly L10 retention",
+        revenue: "Buy right and buy more, sell faster, and increase margins",
+        profit: "Q4 2026 Gross Profit target $2.75M; 2027 plan set Jan 6-7",
+        measurables: "Nine-Signal Scorecard live weekly; Lot team SLAs live",
         goals: [
-          "Launch live Google Sheets, Slack, and Granola sync",
-          "Hit $500K MRR with <12 month CAC payback",
-          "Document all 6 core processes at >=85% FBA",
-          "Maintain Organizational Checkup score >= 80",
+          "Hire and onboard full-time Integrator",
+          "Launch in-house financing commitment with banking partner",
+          "Launch Sell Your Bus marketplace business plan (Q1 2027)",
+          "Establish standing Irresistible Offer & warranty program",
         ],
       }),
     ],
   );
 
-  // Accountability Chart
+  // Accountability Chart (from Accountability Chart tab)
   const sVisionary = (
     await sql<{ id: number }>(
       `insert into accountability_seats (parent_seat_id, title, owner_id, roles, sort_order)
        values (null, 'Visionary', $1, $2::jsonb, 1) returning id`,
       [
-        alex,
+        isaac,
         JSON.stringify([
-          "Big ideas & product vision",
-          "Key customer & investor relationships",
-          "Culture & Core Values guardian",
-          "Strategic partnerships",
-          "R&D and long-term bets",
+          "Make the company more valuable",
+          "Simplifying systems & focus on the right things",
+          "Hiring / Right People Right Seats (RPRS)",
+          "M&A / strategic growth",
+          "Communicating the vision and value",
         ]),
       ],
     )
@@ -238,16 +240,16 @@ export async function seedSampleData(): Promise<{ seeded: boolean }> {
   const sIntegrator = (
     await sql<{ id: number }>(
       `insert into accountability_seats (parent_seat_id, title, owner_id, roles, sort_order)
-       values ($1, 'Integrator', $2, $3::jsonb, 1) returning id`,
+       values ($1, 'Integrator (Interim — Hiring)', $2, $3::jsonb, 1) returning id`,
       [
         sVisionary,
-        jordan,
+        isaac,
         JSON.stringify([
-          "LMA (Lead, Manage, Hold Accountable) leadership team",
-          "P&L, business plan & 1-Year Plan execution",
-          "Remove cross-functional obstacles & resolve issues",
-          "Run weekly Level 10 meetings",
-          "Special projects & operational cadence",
+          "Leadership, Management, Accountability (LMA)",
+          "P&L / profitability",
+          "New business lines",
+          "Partnerships",
+          "Special projects",
         ]),
       ],
     )
@@ -255,124 +257,189 @@ export async function seedSampleData(): Promise<{ seeded: boolean }> {
 
   await sql(
     `insert into accountability_seats (parent_seat_id, title, owner_id, roles, sort_order) values
-     ($1, 'Product & Engineering', $2, $3::jsonb, 1),
-     ($1, 'Sales & Marketing', $4, $5::jsonb, 2),
-     ($1, 'Finance & Operations', $6, $7::jsonb, 3)`,
+     ($1, 'Sales', $2, $3::jsonb, 1),
+     ($1, 'Marketing', $4, $5::jsonb, 2),
+     ($1, 'Operations', $6, $7::jsonb, 3),
+     ($1, 'Technology', $8, $9::jsonb, 4),
+     ($1, 'Internal Operations (Interim)', $10, $11::jsonb, 5)`,
     [
       sIntegrator,
-      sam,
+      george,
       JSON.stringify([
-        "LMA engineering & product design",
-        "Ship quarterly roadmap Rocks on schedule",
-        "99.95% uptime & security posture",
-        "AI quality & integration reliability",
-        "Technical architecture & velocity",
+        "Account management & business development",
+        "Channel partnerships & seller relationship management",
+        "Find inventory",
+        "Outbound (targeted & marketing)",
+        "Sal: Sales Manager (1:1s, pipeline reviews, sales workflow)",
       ]),
-      maya,
+      corey,
       JSON.stringify([
-        "LMA sales, marketing & customer success",
-        "Hit weekly qualified pipeline & new ARR targets",
-        "Own customer onboarding & net dollar retention",
-        "Brand positioning & demand generation",
-        "Voice of the customer into product",
+        "Brand awareness & brand",
+        "Juicy lead generation",
+        "Lifecycle marketing",
+        "Merchandising",
       ]),
-      taylor,
+      darius,
       JSON.stringify([
-        "LMA finance, legal & people ops",
-        "Monthly financial close & 13-week cash forecast",
-        "HR, recruiting pipeline & quarterly reviews",
-        "Vendor & SaaS spend optimization",
-        "Compliance & audit readiness",
+        "Procurement & purchasing",
+        "Vehicle transportation & production",
+        "Post-sale management",
+        "Inventory management & inspections / QC",
+        "Supply chain",
+      ]),
+      neal,
+      JSON.stringify([
+        "IT stack & security",
+        "Secure information self-service",
+        "Data & engineering",
+        "Information visibility and access",
+        "Info services & RevOps",
+      ]),
+      isaac,
+      JSON.stringify([
+        "People management",
+        "Finance",
+        "Legal",
+        "Admin",
       ]),
     ],
   );
 
-  // Rocks (Current Quarter + Previous Quarter for Trends)
+  // Rocks (Q4 2026 — due Jan 6, 2027, from Rocks tab)
   const rockSeeds = [
     {
       quarter,
-      title: "Migrate EOS Tracker from Google Sheets & launch live sync",
-      owner_id: jordan,
-      is_company_rock: true,
-      status: "on_track",
-      measurable_outcome: "100% of leadership Scorecard, Rocks, and L10s running live in Team EOS app.",
-      milestones: [
-        { text: "Map existing Google Sheet tabs to Postgres schema", done: true },
-        { text: "Connect Slack & Granola signal ingestion", done: true },
-        { text: "Run first 3 consecutive L10 meetings with AI Prep", done: false },
-      ],
-      due_date: "2026-12-31",
-    },
-    {
-      quarter,
-      title: "Grow qualified enterprise pipeline to $1.5M",
-      owner_id: maya,
+      title: "Present an irresistible offer to every at-risk deal and track success",
+      owner_id: george,
       is_company_rock: true,
       status: "off_track",
-      measurable_outcome: "$1.5M in stage-2+ pipeline with >= 25% win rate.",
+      measurable_outcome: "Findings report delivered to leadership by Jan 6 on 2-3 irresistible offers tested to double conversion.",
       milestones: [
-        { text: "Launch outbound sequence for EOS-certified agencies", done: true },
-        { text: "Publish 3 customer case studies", done: false },
-        { text: "Close 8 pilot conversions", done: false },
+        { text: "Define at-risk deal criteria & pull list", done: true },
+        { text: "Send warrantiable bus groups (~5) to Corey", done: false },
+        { text: "Deliver findings report by Jan 6", done: false },
       ],
-      due_date: "2026-12-31",
+      due_date: "2027-01-06",
     },
     {
       quarter,
-      title: "Ship AI L10 Prep v1 with <10s brief generation",
-      owner_id: sam,
+      title: "Hire an Integrator with an onboarding plan",
+      owner_id: isaac,
       is_company_rock: true,
       status: "on_track",
-      measurable_outcome: "Weekly L10 brief synthesized automatically from Rocks, Scorecard, Slack, and Granola.",
+      measurable_outcome: "Someone in seat by Jan 6 with onboarding plan; search active with recruiter.",
       milestones: [
-        { text: "Build unified signal ingestion table", done: true },
-        { text: "Launch human-in-the-loop approval inbox", done: true },
-        { text: "Add Slack recap export", done: false },
+        { text: "Complete leadership interviews", done: true },
+        { text: "Finalize offer terms & references", done: false },
       ],
-      due_date: "2026-12-31",
+      due_date: "2027-01-06",
     },
     {
       quarter,
-      title: "Close monthly books by business day 5 & build 13-week cash model",
-      owner_id: taylor,
+      title: "Sell 15 of the 65, 180-day aged inventory (as of Nov 1)",
+      owner_id: corey,
+      is_company_rock: true,
+      status: "on_track",
+      measurable_outcome: "15+ of the original 65 aged units (180+ days) sold; keep momentum through Jan 6.",
+      milestones: [
+        { text: "Sell first 9 aged units", done: true },
+        { text: "Hit 15-unit floor & reframe ongoing metric", done: true },
+      ],
+      due_date: "2027-01-06",
+    },
+    {
+      quarter,
+      title: "Have an onboarding commitment from a bank that lets us offer financing ourselves",
+      owner_id: isaac,
+      is_company_rock: true,
+      status: "on_track",
+      measurable_outcome: "Signed bank onboarding commitment for in-house financing (leasing secondary).",
+      milestones: [
+        { text: "TopMark Financial intro & lender outreach", done: true },
+        { text: "Book lender calls (Northpoint, Atlantic Union)", done: true },
+        { text: "Secure onboarding commitment", done: false },
+      ],
+      due_date: "2027-01-06",
+    },
+    {
+      quarter,
+      title: "Ship Story Guide updates to entire website that increase conversion",
+      owner_id: corey,
       is_company_rock: false,
-      status: "done",
-      measurable_outcome: "Automated P&L + cash forecast reviewed in every L10.",
-      milestones: [
-        { text: "Reconcile SaaS billing & payroll feeds", done: true },
-        { text: "Publish 13-week rolling cash dashboard", done: true },
-      ],
-      due_date: "2026-12-15",
+      status: "on_track",
+      measurable_outcome: "Story Guide updates live sitewide (including VDPs) lifting conversion.",
+      milestones: [{ text: "Sitewide updates shipped except VDPs", done: true }],
+      due_date: "2027-01-06",
     },
     {
-      quarter: "2026-Q3",
-      title: "Close $4M Seed Extension",
-      owner_id: alex,
-      is_company_rock: true,
-      status: "done",
-      measurable_outcome: "Funds wired with 24+ months runway.",
-      milestones: [{ text: "Term sheet signed & closed", done: true }],
-      due_date: "2026-09-30",
+      quarter,
+      title: "Standup an email engine that sends to all engaged recipients",
+      owner_id: corey,
+      is_company_rock: false,
+      status: "on_track",
+      measurable_outcome: "Define 'engaged recipient' and launch automated email engine.",
+      milestones: [{ text: "Clarify blockers & define engaged recipient", done: false }],
+      due_date: "2027-01-06",
     },
     {
-      quarter: "2026-Q3",
-      title: "Hire VP Engineering & Head of Growth",
-      owner_id: jordan,
-      is_company_rock: true,
-      status: "done",
-      measurable_outcome: "Both seats filled with Right Person / Right Seat.",
-      milestones: [{ text: "Offers accepted & onboarded", done: true }],
-      due_date: "2026-09-30",
+      quarter,
+      title: "Generate 2x more multi bus buyer deals",
+      owner_id: corey,
+      is_company_rock: false,
+      status: "on_track",
+      measurable_outcome: "38+ multi-bus deals created (2x Q3 baseline of 19); 66 created as of Nov 20.",
+      milestones: [{ text: "Surpass 38+ multi-bus deals target", done: true }],
+      due_date: "2027-01-06",
     },
     {
-      quarter: "2026-Q3",
-      title: "Reduce onboarding time-to-value under 48 hours",
-      owner_id: sam,
-      is_company_rock: true,
-      status: "off_track",
-      measurable_outcome: "Median team live within 48h of signup.",
-      milestones: [{ text: "Self-serve importer shipped", done: false }],
-      due_date: "2026-09-30",
+      quarter,
+      title: "Pricing model, depreciation model, valuation model",
+      owner_id: neal,
+      is_company_rock: false,
+      status: "on_track",
+      measurable_outcome: "Pricing, depreciation, and valuation models delivered for leadership.",
+      milestones: [{ text: "Model build in progress with Darius & George", done: true }],
+      due_date: "2027-01-06",
+    },
+    {
+      quarter,
+      title: "Who owns the various market shares of our industry; any learnings",
+      owner_id: isaac,
+      is_company_rock: false,
+      status: "on_track",
+      measurable_outcome: "Market share analysis completed by Jan 6 (convert to to-do at Q1 reset).",
+      milestones: [],
+      due_date: "2027-01-06",
+    },
+    {
+      quarter,
+      title: "Chain of command / management clarity",
+      owner_id: isaac,
+      is_company_rock: false,
+      status: "on_track",
+      measurable_outcome: "Updated Accountability Chart and Jira task visibility adopted.",
+      milestones: [{ text: "Second-tier Accountability Chart drafted", done: true }],
+      due_date: "2027-01-06",
+    },
+    {
+      quarter,
+      title: "Merchandising clean-up",
+      owner_id: george,
+      is_company_rock: false,
+      status: "on_track",
+      measurable_outcome: "10-step merchandising handoff documented for Tyrone; lift sales-ready rate.",
+      milestones: [{ text: "Define 10-step handoff for inventory merchandiser", done: false }],
+      due_date: "2027-01-06",
+    },
+    {
+      quarter,
+      title: "Lot team SLAs defined, measured, and live - by Jan 6",
+      owner_id: darius,
+      is_company_rock: false,
+      status: "on_track",
+      measurable_outcome: "SLA targets agreed and tracked for receiving, photos, inspection, recon, and lot count.",
+      milestones: [{ text: "Gold-standard inventory dashboard started", done: true }],
+      due_date: "2027-01-06",
     },
   ];
 
@@ -393,14 +460,48 @@ export async function seedSampleData(): Promise<{ seeded: boolean }> {
     );
   }
 
-  // Scorecard Metrics + 13 weeks of entries
+  // Scorecard Metrics (5 Q4 2026 KPIs from Scorecard tab, as of Dec 8, 2026)
   const metricSeeds = [
-    { name: "New Qualified Demos", owner_id: maya, op: ">=", goal: 18, unit: "demos", series: [14, 16, 19, 17, 20, 21, 18, 19, 15, 16, 14, 15, 13] },
-    { name: "Weekly New ARR", owner_id: maya, op: ">=", goal: 25, unit: "$k", series: [18, 22, 26, 28, 24, 30, 27, 29, 25, 31, 22, 26, 28] },
-    { name: "Active Weekly L10 Teams", owner_id: sam, op: ">=", goal: 85, unit: "teams", series: [68, 71, 74, 76, 79, 82, 84, 86, 88, 91, 93, 95, 98] },
-    { name: "P1/P2 Support Tickets", owner_id: sam, op: "<=", goal: 5, unit: "tickets", series: [7, 6, 4, 5, 3, 4, 6, 4, 3, 5, 4, 3, 2] },
-    { name: "Cash Runway", owner_id: taylor, op: ">=", goal: 18, unit: "mo", series: [21, 21, 20.5, 20.5, 20, 20, 19.8, 19.5, 19.5, 19.2, 19, 19, 18.8] },
-    { name: "To-Do Completion Rate", owner_id: jordan, op: ">=", goal: 90, unit: "%", series: [82, 85, 88, 91, 90, 94, 89, 92, 95, 91, 88, 93, 92] },
+    {
+      name: "High-intent visitors + hot leads (each person once)",
+      owner_id: corey,
+      op: ">=",
+      goal: 26464,
+      unit: "leads",
+      series: [2100, 4200, 6400, 8600, 10800, 13000, 14900, 16860, 18271, 19800, 21100, 22200, 23161],
+    },
+    {
+      name: "Purchase inquiries (called or filled in a form)",
+      owner_id: corey,
+      op: ">=",
+      goal: 1654,
+      unit: "inquiries",
+      series: [210, 420, 650, 890, 1120, 1350, 1580, 1810, 2010, 2200, 2380, 2520, 2666],
+    },
+    {
+      name: "Closed-won deals with a bus from first inventory proposal",
+      owner_id: george,
+      op: ">=",
+      goal: 9,
+      unit: "deals",
+      series: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 11, 12],
+    },
+    {
+      name: "Gross profit vs $2.75M target",
+      owner_id: george,
+      op: ">=",
+      goal: 2035275,
+      unit: "$",
+      series: [190000, 380000, 570000, 760000, 950000, 1180000, 1400000, 1650000, 1890000, 2010000, 2120000, 2230000, 2342567],
+    },
+    {
+      name: "New SQLs from returning customers + referred first-time buyers",
+      owner_id: sal,
+      op: ">=",
+      goal: 11,
+      unit: "SQLs",
+      series: [2, 3, 5, 6, 8, 9, 11, 12, 13, 15, 17, 19, 21],
+    },
   ];
 
   for (let idx = 0; idx < metricSeeds.length; idx++) {
@@ -421,89 +522,179 @@ export async function seedSampleData(): Promise<{ seeded: boolean }> {
     }
   }
 
-  // Issues (Short-Term & Long-Term)
-  const issue1 = (
-    await sql<{ id: number }>(
+  // Issues (Short-Term Priority + Long-Term from Issues tabs)
+  const shortTermIssues = [
+    {
+      title: "Uncategorized expense-channel transactions end up on the EOM questions sheet",
+      description: "12/7 (#leadership, Darius): accounting has no visibility on spend. Related: Vendor spend on repairs and shipping.",
+      rank: 1,
+      owner_id: darius,
+      source: "slack",
+    },
+    {
+      title: "Sell Your Bus submissions get no follow-up",
+      description: "12/7 (#leadership, Corey): submissions route to George but nobody acts on them. ~90% of form fills complete the whole form.",
+      rank: 2,
+      owner_id: corey,
+      source: "slack",
+    },
+    {
+      title: "Website conversion rate",
+      description: "12/8 (#leadership, Isaac): Website conversion rate — is the 9-signal scorecard ready? Q4 Scorecard Dec 8: 2.38% of lead sessions.",
+      rank: 3,
+      owner_id: isaac,
+      source: "slack",
+    },
+    {
+      title: "Vendor spend on repairs and shipping: no price checks; outsourced labor at $160/hr",
+      description: "Paying $160/hr for mechanical labor plus marked-up parts and supplies. Evaluate hiring a working service manager in-house.",
+      rank: 4,
+      owner_id: george,
+      source: "manual",
+    },
+    {
+      title: "Prioritize the 2027 Information projects",
+      description: "12/7 (#leadership, Neal): list coming by end of week; leadership to add, cut, and rank projects.",
+      rank: 5,
+      owner_id: neal,
+      source: "slack",
+    },
+    {
+      title: "Repeat customers aren't a system (Parked)",
+      description: "Referral program is a sleeping giant; need a repeatable process for referrals and repeat buyers.",
+      rank: 6,
+      owner_id: corey,
+      source: "manual",
+    },
+    {
+      title: "Search and data gaps: reps can't find buses to sell (Parked)",
+      description: "Drives KPI #3. Buyable match rate is 15.4%; need sales education and clearer dashboard search.",
+      rank: 7,
+      owner_id: george,
+      source: "scorecard",
+    },
+    {
+      title: "The team works from different numbers — no single source of truth (Parked)",
+      description: "HubSpot shows 47 closed-won deals vs 28 paid in full; HubSpot and Micro21 profit estimates differ.",
+      rank: 8,
+      owner_id: neal,
+      source: "manual",
+    },
+    {
+      title: "Email deliverability: customers find our emails in spam (Parked)",
+      description: "Dec 7 Irresistible Offer session: reps hear it daily. Treat as urgent.",
+      rank: 9,
+      owner_id: corey,
+      source: "manual",
+    },
+    {
+      title: "Company Rock 1 off track: irresistible offer findings report (Parked)",
+      description: "Off track at Dec 1 Rock review; flagged for IDS.",
+      rank: 10,
+      owner_id: george,
+      source: "manual",
+    },
+  ];
+
+  let firstIssueId: number | null = null;
+  for (const iss of shortTermIssues) {
+    const row = (
+      await sql<{ id: number }>(
+        `insert into issues (title, description, scope, priority_rank, owner_id, status, source)
+         values ($1, $2, 'short_term', $3, $4, 'open', $5) returning id`,
+        [iss.title, iss.description, iss.rank, iss.owner_id, iss.source],
+      )
+    )[0];
+    if (firstIssueId === null) firstIssueId = row.id;
+  }
+
+  const longTermIssues = [
+    { title: "Irresistible offer (as a standing program)", description: "Company Rock 1 covers at-risk deals this quarter; evaluate standing offer program.", owner_id: george },
+    { title: "Guarantees", description: "Evaluate customer guarantees for Vision Building Part 2.", owner_id: isaac },
+    { title: "Trust and reviews", description: "Systematize customer reviews and social proof.", owner_id: corey },
+    { title: "Data (broad)", description: "Long-term data architecture and single source of truth.", owner_id: neal },
+    { title: "Leasing products for customers", description: "Secondary to in-house financing (Rock 4).", owner_id: isaac },
+    { title: "Shop software to track repairs and estimates", description: "Evaluate shop management software for repairs and estimates.", owner_id: darius },
+    { title: "Change management methodology", description: "Standardize how operational changes roll out across the company.", owner_id: isaac },
+    { title: "Whole leadership team learns the chart of accounts", description: "Moved from Isaac's individual Rocks on Nov 9.", owner_id: isaac },
+    { title: "Planning for 2027", description: "Buy right and buy more, sell faster, increase margins, new products and revenue streams.", owner_id: isaac },
+    { title: "Head of Financing & Capital seat", description: "Separate from Integrator/ops seat; banking relationships, floor plan, capital raising.", owner_id: isaac },
+    { title: "How do we guarantee a quality market in the used bus market?", description: "Long-term quality standard for used bus inventory.", owner_id: darius },
+    { title: "Vehicle Acquisition as its own (sixth) leadership seat in 2027", description: "Acquisition is an operations/supply function; George holds temporarily.", owner_id: darius },
+    { title: "Warrantied products as a differentiator", description: "Buyers want peace of mind; candidate for 3 Uniques / Guarantee on Jan 6.", owner_id: george },
+  ];
+
+  for (let i = 0; i < longTermIssues.length; i++) {
+    const lt = longTermIssues[i];
+    await sql(
       `insert into issues (title, description, scope, priority_rank, owner_id, status, source)
-       values ($1, $2, 'short_term', 1, $3, 'open', 'scorecard') returning id`,
-      [
-        "Qualified demos below goal for 4 consecutive weeks",
-        "Demos dropped from 19 to 13/week; outbound reply rate dipped after messaging change.",
-        maya,
-      ],
-    )
-  )[0].id;
+       values ($1, $2, 'long_term', $3, $4, 'open', 'manual')`,
+      [lt.title, lt.description, i + 1, lt.owner_id],
+    );
+  }
 
-  await sql(
-    `insert into issues (title, description, scope, priority_rank, owner_id, status, source) values
-     ($1, $2, 'short_term', 2, $3, 'open', 'granola'),
-     ($4, $5, 'short_term', 3, $6, 'open', 'slack'),
-     ($7, $8, 'long_term', 1, $9, 'open', 'manual'),
-     ($10, $11, 'long_term', 2, $12, 'open', 'manual')`,
-    [
-      "Enterprise SSO blocker raised on Acme customer call",
-      "From Granola call notes: prospect requires SAML SSO before signing $48k annual contract.",
-      sam,
-      "Sales-to-Onboarding handoff missing Rock context",
-      "Flagged in #customer-feedback: CS team asks customers to repeat V/TO details already shared in sales.",
-      jordan,
-      "Evaluate SOC 2 Type II timeline for H2 2027",
-      "Enterprise deals >$50k increasingly ask for SOC 2 Type II report.",
-      taylor,
-      "International pricing & multi-currency billing",
-      "3 inbound UK/EU teams asked for GBP/EUR invoicing.",
-      alex,
-    ],
-  );
-
-  // L10 Meetings history
+  // L10 Meetings history (from L10 Playbook tab)
   const lastMeetingId = (
     await sql<{ id: number }>(
       `insert into l10_meetings (meeting_date, facilitator_id, segue_notes, headlines, rating_scores, avg_rating, status, summary_json)
-       values ($1, $2, $3, $4, $5::jsonb, 9.0, 'completed', $6::jsonb) returning id`,
+       values ($1, $2, $3, $4, $5::jsonb, 8.8, 'completed', $6::jsonb) returning id`,
       [
         weeks[weeks.length - 2],
-        jordan,
-        "Alex: closed key advisory partner. Sam: shipped ingestion pipeline ahead of schedule.",
-        "Customer: Northstar upgraded to annual. Employee: Welcome two new engineers!",
+        isaac,
+        "Speaking order: Isaac -> George -> Neal -> Corey -> Darius. Personal & business good news.",
+        "Corey: Talked to Wells, Chase and Citi; progress with Wells & Citi. Sal formally in Sales Manager seat.",
         JSON.stringify([
-          { member: "Alex Rivera", score: 9 },
-          { member: "Jordan Kim", score: 9 },
-          { member: "Sam Patel", score: 9.5 },
-          { member: "Maya Chen", score: 8.5 },
-          { member: "Taylor Brooks", score: 9 },
+          { member: "Isaac", score: 9 },
+          { member: "George", score: 8.5 },
+          { member: "Neal", score: 9 },
+          { member: "Corey", score: 8.5 },
+          { member: "Darius", score: 9 },
         ]),
-        JSON.stringify({ issuesSolved: 3, todosCreated: 5 }),
+        JSON.stringify({ issuesSolved: 4, todosCreated: 7 }),
       ],
     )
   )[0].id;
 
-  // To-Dos
-  const nextWeek = new Date();
-  nextWeek.setDate(nextWeek.getDate() + 5);
-  const dueStr = nextWeek.toISOString().slice(0, 10);
-  await sql(
-    `insert into todos (title, owner_id, due_date, completed, source_issue_id, l10_meeting_id) values
-     ('Audit last 20 outbound sequences and propose A/B test', $1, $5, false, $6, $7),
-     ('Share SAML SSO engineering effort estimate before Thursday L10', $2, $5, false, null, $7),
-     ('Publish 1-page Sales-to-CS handoff checklist in Notion', $3, $5, true, null, $7),
-     ('Confirm Google Service Account access to EOS tracker sheet', $4, $5, false, null, $7)`,
-    [maya, sam, jordan, taylor, dueStr, issue1, lastMeetingId],
-  );
+  // Active To-Dos (from To-Dos tab, 12/8)
+  const todoSeeds = [
+    { title: "Work the at-risk deal list, starting with Liam's stalled deals (George calls, rep listens)", owner_id: george, due: "2026-12-01", done: false },
+    { title: "Send the warrantiable bus groups (~5) to Corey", owner_id: george, due: "2026-12-11", done: false },
+    { title: "Make offer thumbnails for the warrantiable groups and A/B test them", owner_id: corey, due: "2026-12-15", done: false },
+    { title: "Train the sales team on the warranty product", owner_id: george, due: "2026-12-14", done: false },
+    { title: "Review the financing flow and move away from JR Capital", owner_id: george, due: "2026-12-04", done: false },
+    { title: "Write the 10-step merchandising handoff for the new inventory merchandiser (Tyrone)", owner_id: george, due: "2026-12-15", done: false },
+    { title: "Finalize the new aged-inventory (180+ day) Rock metric", owner_id: corey, due: "2026-12-01", done: true },
+    { title: "Put the Nine-Signal Scorecard in this tracker with the first week of data", owner_id: neal, due: "2026-12-07", done: true },
+    { title: "Send Neal feedback on the SLAs and measures you own (Nine-Signal doc)", owner_id: isaac, due: "2026-12-03", done: false },
+    { title: "Update the master Accountability Chart with the Vision Building edits", owner_id: darius, due: "2026-12-07", done: true },
+    { title: "Draft the Sell Your Bus marketplace business plan (Q1 2027) and share with the team", owner_id: isaac, due: "2026-12-31", done: false },
+    { title: "Prepare for Vision Building Part 2 (3-Year Picture, 1-Year Plan, Q1 Rocks)", owner_id: isaac, due: "2027-01-06", done: false },
+    { title: "Run the People Analyzer on your full team against D.R.E.A.M.", owner_id: isaac, due: "2027-01-06", done: false },
+  ];
 
-  // People Analyzer
+  for (let i = 0; i < todoSeeds.length; i++) {
+    const t = todoSeeds[i];
+    await sql(
+      `insert into todos (title, owner_id, due_date, completed, source_issue_id, l10_meeting_id)
+       values ($1, $2, $3, $4, $5, $6)`,
+      [t.title, t.owner_id, t.due, t.done, i === 0 ? firstIssueId : null, lastMeetingId],
+    );
+  }
+
+  // People Analyzer (D.R.E.A.M. Core Values)
   for (const mId of memberIds) {
     await sql(
       `insert into people_reviews (member_id, quarter, core_value_ratings, gets_it, wants_it, capacity, notes)
-       values ($1, $2, $3::jsonb, true, true, true, 'Strong alignment with team Core Values and seat accountabilities.')`,
+       values ($1, $2, $3::jsonb, true, true, true, 'Bar: 3+ pluses, no minuses (D.R.E.A.M. Team).')`,
       [
         mId,
         quarter,
         JSON.stringify({
-          "Extreme Ownership": "+",
-          "Bias for Clarity": "+",
-          "Customer Obsession": "+",
-          "High-Trust Candor": mId === maya ? "+/-" : "+",
+          Drive: "+",
+          Reliability: "+",
+          Execution: "+",
+          Accountability: "+",
+          Mastery: "+",
         }),
       ],
     );
@@ -512,36 +703,37 @@ export async function seedSampleData(): Promise<{ seeded: boolean }> {
   // Core Processes
   await sql(
     `insert into core_processes (name, owner_id, description, steps, fba_score, last_audited_at) values
-     ('Weekly L10 Operating Cadence', $1, 'How leadership prepares, runs, and follows up on weekly Level 10 meetings.', $4::jsonb, 92, now()),
-     ('Enterprise Sales & Discovery', $2, 'From inbound/outbound qualification through pilot and annual contract close.', $5::jsonb, 78, now()),
-     ('Release & Incident Response', $3, 'Weekly deploy rhythm, automated checks, and P1 escalation.', $6::jsonb, 88, now())`,
+     ('Weekly L10 Operating Cadence', $1, 'Tuesdays 4:30-5:30 pm ET. Facilitator: Isaac, Secretary: Darius. Strictly on time.', $4::jsonb, 90, now()),
+     ('Sales & Irresistible Offer Workflow', $2, 'Lead response, first inventory proposal, and at-risk deal warranty/offer follow-up.', $5::jsonb, 75, now()),
+     ('Lot & Inventory Management SLAs', $3, 'Receiving, photos, inspection, recon, merchandising handoff, and lot count.', $6::jsonb, 80, now())`,
     [
-      jordan,
-      maya,
-      sam,
+      isaac,
+      george,
+      darius,
       JSON.stringify([
-        "Update Scorecard & Rock status by Monday 5pm",
-        "Review AI L10 Prep brief Tuesday morning",
-        "Run 90-minute L10 strictly on time",
-        "Post L10 recap & 7-day To-Dos to #leadership",
+        "Roll in at 4:25 pm ET with tracker open on Darius's screen",
+        "15 minutes of reporting only (Scorecard, Rocks, Headlines, To-Dos) — drop discussions down",
+        "40 minutes of IDS on top 3 priority issues",
+        "Conclude: read every new to-do, cascading messages, rate 1-10",
       ]),
       JSON.stringify([
-        "Qualify ICP fit (25–300 employees, active EOS)",
-        "Run 30-minute discovery with Integrator/Visionary",
-        "Import sample Scorecard & Rocks into pilot",
-        "Handoff summary to CS within 24 hours of close",
+        "Respond to inbound leads within 15 minutes",
+        "Publish first inventory proposal via Sales Dashboard",
+        "Escalate stalled high-dollar deals to Irresistible Offer workflow",
+        "Log every action item on the right Jira board",
       ]),
       JSON.stringify([
-        "PR review + automated typecheck & migration check",
-        "Canary verify before production rollout",
-        "Log any P1 incident as Short-Term IDS Issue",
+        "Receive unit and complete initial inspection & QC",
+        "Complete 10-step merchandising handoff for sales-ready listing",
+        "Track aged inventory (180+ days) weekly",
+        "Update post-sale delivery status for sales and marketing visibility",
       ]),
     ],
   );
 
   // Organizational Checkups (2 historical snapshots for Trends)
-  const prevAnswers = [4, 4, 4, 4, 3, 4, 3, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 4, 4, 4];
-  const currAnswers = [5, 4, 4, 5, 4, 4, 4, 4, 5, 4, 5, 4, 4, 5, 4, 4, 3, 4, 5, 4];
+  const prevAnswers = [3, 4, 4, 3, 3, 3, 3, 4, 3, 4, 4, 3, 4, 4, 3, 3, 3, 3, 4, 4];
+  const currAnswers = [4, 4, 4, 4, 4, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 4, 5, 4];
   const scoreComponents = (ans: number[]) => {
     const groups: Record<string, number[]> = {};
     CHECKUP_QUESTIONS.forEach((q, i) => {
@@ -556,8 +748,8 @@ export async function seedSampleData(): Promise<{ seeded: boolean }> {
   };
   await sql(
     `insert into org_checkups (taken_at, taken_by, answers, total_score, component_scores) values
-     ('2026-09-15', 'Jordan Kim', $1::jsonb, $2, $3::jsonb),
-     ('2026-12-01', 'Jordan Kim', $4::jsonb, $5, $6::jsonb)`,
+     ('2026-10-29', 'Isaac', $1::jsonb, $2, $3::jsonb),
+     ('2026-12-02', 'Isaac', $4::jsonb, $5, $6::jsonb)`,
     [
       JSON.stringify(prevAnswers),
       prevAnswers.reduce((a, b) => a + b, 0),
@@ -568,25 +760,19 @@ export async function seedSampleData(): Promise<{ seeded: boolean }> {
     ],
   );
 
-  // Sample Ingested Signals (Granola, Slack, Email)
+  // Sample Ingested Signals (from BusesForSale.com #leadership & Irresistible Offer session)
   await sql(
     `insert into ingested_signals (source, title, raw_content, author, extracted_items, status) values
-     ('granola', 'Granola Call: Weekly GTM Sync', 'Discussed Q4 pipeline dip. Maya noted outbound sequence v3 dropped reply rates from 6% to 2.8%. Action: Maya to revert to v2 copy by Friday. Also Enterprise prospect Vertex Labs asked for SAML SSO + audit logs before signing.', 'Maya Chen', $1::jsonb, 'pending'),
-     ('slack', '#customer-feedback: Onboarding friction thread', 'CS flagged 3 teams struggling to map multi-tab Google Sheets scorecards during self-serve setup. Suggestion: add a 1-click tab mapper template.', 'Jordan Kim', $2::jsonb, 'pending'),
-     ('email', 'Email: Investor Q4 Update Feedback', 'Board advisor praised weekly L10 retention (95%) and asked whether we can maintain <12mo CAC payback while scaling outbound.', 'Alex Rivera', $3::jsonb, 'pending')`,
+     ('granola', 'Granola Call: Dec 7 Irresistible Offer Session', 'Reviewed at-risk deals and warrantiable bus groups. George to send ~5 warrantiable groups to Corey by Dec 11 and train sales team on warranty product Dec 14. Reps also flagged customers finding our emails in spam.', 'George', $1::jsonb, 'pending'),
+     ('slack', '#leadership: Dec 7-8 Priority Issues', 'Darius flagged uncategorized expense-channel transactions landing on EOM questions sheet. Corey flagged Sell Your Bus submissions routing to George with no follow-up. Isaac asked about website conversion rate and 9-signal scorecard readiness.', 'Darius', $2::jsonb, 'pending')`,
     [
       JSON.stringify([
-        { type: "issue", title: "Outbound v3 reply rate dropped from 6% to 2.8%", owner: "Maya Chen", scope: "short_term" },
-        { type: "todo", title: "Revert outbound sequence to v2 copy and benchmark for 7 days", owner: "Maya Chen" },
-        { type: "headline", title: "Vertex Labs enterprise prospect ($48k) evaluating SAML SSO" },
+        { type: "todo", title: "Send the warrantiable bus groups (~5) to Corey", owner: "George" },
+        { type: "issue", title: "Email deliverability: customers find our emails in spam", owner: "Corey", scope: "short_term" },
       ]),
       JSON.stringify([
-        { type: "issue", title: "Multi-tab Google Sheets onboarding friction for new teams", owner: "Sam Patel", scope: "short_term" },
-        { type: "todo", title: "Ship 1-click Google Sheets tab mapper template", owner: "Sam Patel" },
-      ]),
-      JSON.stringify([
-        { type: "headline", title: "Board advisor highlighted 95% weekly L10 retention milestone" },
-        { type: "issue", title: "Validate CAC payback stays <12 months as outbound scales", owner: "Taylor Brooks", scope: "long_term" },
+        { type: "issue", title: "Uncategorized expense-channel transactions end up on the EOM questions sheet", owner: "Darius", scope: "short_term" },
+        { type: "issue", title: "Sell Your Bus submissions get no follow-up", owner: "Corey", scope: "short_term" },
       ]),
     ],
   );
