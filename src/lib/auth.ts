@@ -1,5 +1,6 @@
 import { requireIdentity } from "../../cursor/identity";
 import { sql } from "./db";
+import { ensureSampleData } from "./seed";
 
 export interface TeamMemberRow {
   id: number;
@@ -45,6 +46,8 @@ export async function requireTeamViewer(
     );
     member = rows[0] ?? null;
   }
+
+  await ensureSampleData();
 
   return {
     sub: identity.sub,

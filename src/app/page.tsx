@@ -119,7 +119,7 @@ export default function DashboardPage() {
               Your EOS workspace is empty
             </h2>
             <p className="text-sm text-indigo-800 mt-1">
-              Load clearly-labeled sample EOS data to explore all 12 tools + AI L10 Prep right away, or head to Integrations to import your Google Sheet EOS tracker.
+              Load the BusesForSale.com tracker: Scorecard, Rocks, Issues, To-Dos, and the Accountability Chart.
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -128,7 +128,7 @@ export default function DashboardPage() {
               disabled={seeding}
               className="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 disabled:opacity-50"
             >
-              {seeding ? "Loading..." : "Load Sample EOS Data"}
+              {seeding ? "Loading..." : "Load BusesForSale tracker"}
             </button>
             <Link
               href="/integrations"
