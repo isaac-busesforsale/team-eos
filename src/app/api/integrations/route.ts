@@ -1,6 +1,10 @@
 import { privateJson, requireTeamViewer } from "@/lib/auth";
 import { sql } from "@/lib/db";
 import {
+  syncCommandCenterMetrics,
+  syncHubSpotMetrics,
+} from "@/lib/integrations/busesforsale";
+import {
   syncGmailMessages,
   syncJiraIssues,
   syncNotionProcesses,
@@ -88,7 +92,13 @@ export async function POST(request: Request) {
     const settings = cfgRows[0]?.settings ?? {};
 
     let message = "";
-    if (provider === "google_sheets") {
+    if (provider === "hubspot") {
+      const res = await syncHubSpotMetrics();
+      message = res.message;
+    } else if (provider === "command_center") {
+      const res = await syncCommandCenterMetrics();
+      message = res.message;
+    } else if (provider === "google_sheets") {
       const sheetId =
         String(settings.spreadsheetId ?? "").trim() || DEFAULT_GOOGLE_SHEET_ID;
       const meta = await fetchGoogleSheetTabs(sheetId);

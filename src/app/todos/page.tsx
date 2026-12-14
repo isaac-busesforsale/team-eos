@@ -69,6 +69,20 @@ export default function TodosPage() {
     await load();
   };
 
+  const updateTodoField = async (
+    id: number,
+    patch: Partial<{ title: string; owner_id: number | null; due_date: string }>,
+  ) => {
+    setTodos((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, ...patch } : item)),
+    );
+    await fetch("/api/todos", {
+      method: "PATCH",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ id, ...patch }),
+    });
+  };
+
   const remove = async (id: number) => {
     await fetch(`/api/todos?id=${id}`, { method: "DELETE" });
     await load();
@@ -141,43 +155,75 @@ export default function TodosPage() {
           return (
             <div
               key={t.id}
-              className="p-4 flex items-center justify-between gap-4 hover:bg-slate-50/50"
+              className="p-3.5 flex flex-wrap items-center justify-between gap-3 hover:bg-slate-50/50"
             >
-              <button
-                onClick={() => toggle(t)}
-                className="flex items-center gap-3 text-left min-w-0 flex-1"
-              >
-                {t.completed ? (
-                  <CheckSquare className="w-5 h-5 text-emerald-600 shrink-0" />
-                ) : (
-                  <Square className="w-5 h-5 text-slate-400 shrink-0" />
-                )}
-                <div className="min-w-0">
-                  <div
-                    className={`text-sm font-medium ${
-                      t.completed
-                        ? "line-through text-slate-400"
-                        : "text-slate-900"
-                    }`}
-                  >
-                    {t.title}
-                  </div>
-                  <div className="text-xs text-slate-500">
-                    {t.owner_name || "Unassigned"} • Due {t.due_date || "—"}
-                    {overdue && (
-                      <span className="ml-2 text-rose-600 font-semibold">
-                        Overdue
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </button>
-              <button
-                onClick={() => remove(t.id)}
-                className="p-1.5 text-slate-400 hover:text-rose-600"
-              >
-                <Trash2 className="w-4 h-4" />
-              </button>
+              <div className="flex items-center gap-3 min-w-0 flex-1">
+                <button
+                  onClick={() => toggle(t)}
+                  className="shrink-0"
+                  title="Toggle completed"
+                >
+                  {t.completed ? (
+                    <CheckSquare className="w-5 h-5 text-emerald-600" />
+                  ) : (
+                    <Square className="w-5 h-5 text-slate-400" />
+                  )}
+                </button>
+                <input
+                  defaultValue={t.title}
+                  key={`todo-title-${t.id}-${t.title}`}
+                  onBlur={(e) => {
+                    const next = e.target.value.trim();
+                    if (next && next !== t.title) {
+                      updateTodoField(t.id, { title: next });
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+                  }}
+                  className={`text-sm font-medium bg-transparent hover:bg-slate-100/70 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-400 rounded px-1.5 py-0.5 flex-1 min-w-[200px] ${
+                    t.completed
+                      ? "line-through text-slate-400"
+                      : "text-slate-900"
+                  }`}
+                />
+              </div>
+              <div className="flex items-center gap-2">
+                <select
+                  value={t.owner_id ?? ""}
+                  onChange={(e) =>
+                    updateTodoField(t.id, {
+                      owner_id: e.target.value ? Number(e.target.value) : null,
+                    })
+                  }
+                  className="rounded-lg border border-slate-200 px-2 py-1 text-xs bg-white text-slate-700"
+                >
+                  <option value="">Unassigned</option>
+                  {members.map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.name}
+                    </option>
+                  ))}
+                </select>
+                <input
+                  type="date"
+                  value={t.due_date || ""}
+                  onChange={(e) =>
+                    updateTodoField(t.id, { due_date: e.target.value })
+                  }
+                  className={`rounded-lg border px-2 py-1 text-xs bg-white ${
+                    overdue
+                      ? "border-rose-300 text-rose-700 font-semibold"
+                      : "border-slate-200 text-slate-600"
+                  }`}
+                />
+                <button
+                  onClick={() => remove(t.id)}
+                  className="p-1.5 text-slate-400 hover:text-rose-600"
+                >
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              </div>
             </div>
           );
         })}

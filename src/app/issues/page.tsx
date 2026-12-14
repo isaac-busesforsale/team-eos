@@ -74,6 +74,20 @@ export default function IssuesPage() {
     await load(scope);
   };
 
+  const updateIssueField = async (
+    id: number,
+    patch: Partial<{ title: string; description: string; owner_id: number | null }>,
+  ) => {
+    setIssues((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, ...patch } : item)),
+    );
+    await fetch("/api/issues", {
+      method: "PATCH",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ id, ...patch }),
+    });
+  };
+
   const solveIssue = async (issue: Issue) => {
     await fetch("/api/issues", {
       method: "PATCH",
@@ -175,31 +189,70 @@ export default function IssuesPage() {
             }`}
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
+              <div className="flex-1 min-w-[260px] space-y-1.5">
                 <div className="flex items-center gap-2">
                   {issue.priority_rank <= 3 && issue.status === "open" && (
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">
+                    <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 shrink-0">
                       Top #{issue.priority_rank}
                     </span>
                   )}
-                  <span className="px-2 py-0.5 rounded text-[11px] bg-slate-100 text-slate-600 uppercase font-medium">
+                  <span className="px-2 py-0.5 rounded text-[11px] bg-slate-100 text-slate-600 uppercase font-medium shrink-0">
                     {issue.source}
                   </span>
-                  <h3 className="font-semibold text-slate-900">{issue.title}</h3>
+                  <input
+                    defaultValue={issue.title}
+                    key={`title-${issue.id}-${issue.title}`}
+                    onBlur={(e) => {
+                      const next = e.target.value.trim();
+                      if (next && next !== issue.title) {
+                        updateIssueField(issue.id, { title: next });
+                      }
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+                    }}
+                    className="font-semibold text-slate-900 bg-transparent hover:bg-slate-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-400 rounded px-1.5 py-0.5 w-full"
+                  />
                 </div>
-                {issue.description && (
-                  <p className="text-sm text-slate-600 mt-1">
-                    {issue.description}
-                  </p>
-                )}
+                <input
+                  defaultValue={issue.description}
+                  key={`desc-${issue.id}-${issue.description}`}
+                  placeholder="Click to add dated notes / context..."
+                  onBlur={(e) => {
+                    const next = e.target.value;
+                    if (next !== issue.description) {
+                      updateIssueField(issue.id, { description: next });
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+                  }}
+                  className="text-sm text-slate-600 bg-transparent hover:bg-slate-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-400 rounded px-1.5 py-0.5 w-full"
+                />
                 {issue.resolution_notes && (
-                  <p className="text-xs text-emerald-700 mt-1">
+                  <p className="text-xs text-emerald-700 px-1.5">
                     Solved: {issue.resolution_notes}
                   </p>
                 )}
               </div>
 
               <div className="flex items-center gap-1.5">
+                <select
+                  value={issue.owner_id ?? ""}
+                  onChange={(e) =>
+                    updateIssueField(issue.id, {
+                      owner_id: e.target.value ? Number(e.target.value) : null,
+                    })
+                  }
+                  className="rounded-lg border border-slate-200 px-2 py-1 text-xs bg-white text-slate-700"
+                >
+                  <option value="">Unassigned</option>
+                  {members.map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.name}
+                    </option>
+                  ))}
+                </select>
                 {issue.status === "open" && (
                   <>
                     {[1, 2, 3].map((r) => (

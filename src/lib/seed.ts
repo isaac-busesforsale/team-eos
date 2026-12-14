@@ -55,6 +55,18 @@ export function getCurrentQuarter(): string {
 export async function ensureIntegrationDefaults(): Promise<void> {
   const defaults: Array<{ provider: string; settings: Record<string, unknown> }> = [
     {
+      provider: "hubspot",
+      settings: {
+        scopes: ["crm.objects.deals.read", "crm.objects.contacts.read"],
+      },
+    },
+    {
+      provider: "command_center",
+      settings: {
+        endpointPath: "/api/eos/metrics",
+      },
+    },
+    {
       provider: "google_sheets",
       settings: {
         spreadsheetId: DEFAULT_GOOGLE_SHEET_ID,
