@@ -10,6 +10,20 @@ export function getSecretStatusList(): IntegrationSecretStatus[] {
   const has = (name: string) => Boolean(process.env[name]?.trim());
   return [
     {
+      provider: "hubspot",
+      label: "HubSpot CRM",
+      configured: has("HUBSPOT_ACCESS_TOKEN"),
+      requiredEnvVars: ["HUBSPOT_ACCESS_TOKEN"],
+      description: "Sync purchase inquiries, closed-won deals, and pipeline metrics into Scorecard.",
+    },
+    {
+      provider: "command_center",
+      label: "Command Center API",
+      configured: has("COMMAND_CENTER_API_URL") && has("COMMAND_CENTER_API_KEY"),
+      requiredEnvVars: ["COMMAND_CENTER_API_URL", "COMMAND_CENTER_API_KEY"],
+      description: "Pull Nine-Signal, aged inventory, proposals, and gross profit from Neal's read-only endpoint.",
+    },
+    {
       provider: "google_sheets",
       label: "Google Sheets (EOS Tracker)",
       configured: has("GOOGLE_SERVICE_ACCOUNT_JSON"),
