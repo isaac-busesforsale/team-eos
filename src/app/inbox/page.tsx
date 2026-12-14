@@ -72,6 +72,27 @@ export default function InboxPage() {
     }
   };
 
+  const promoteAll = async (sig: Signal) => {
+    const promotable = (sig.extracted_items ?? []).filter(
+      (i) => i.type === "issue" || i.type === "todo",
+    );
+    for (const item of promotable) {
+      await fetch("/api/inbox", {
+        method: "PATCH",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ id: sig.id, promoteItem: item }),
+      });
+    }
+    await fetch("/api/inbox", {
+      method: "PATCH",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ id: sig.id, status: "reviewed" }),
+    });
+    setFeedback(`Promoted ${promotable.length} item(s) to Issues & To-Dos and marked reviewed.`);
+    setTimeout(() => setFeedback(null), 5000);
+    await load();
+  };
+
   const setStatus = async (signalId: number, status: "reviewed" | "archived") => {
     await fetch("/api/inbox", {
       method: "PATCH",
@@ -186,6 +207,16 @@ export default function InboxPage() {
                 </div>
                 {sig.status === "pending" && (
                   <div className="flex items-center gap-2">
+                    {(sig.extracted_items ?? []).some(
+                      (i) => i.type === "issue" || i.type === "todo",
+                    ) && (
+                      <button
+                        onClick={() => promoteAll(sig)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-600 text-xs font-semibold text-white hover:bg-indigo-700"
+                      >
+                        <Sparkles className="w-3.5 h-3.5" /> Approve All
+                      </button>
+                    )}
                     <button
                       onClick={() => setStatus(sig.id, "reviewed")}
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50"

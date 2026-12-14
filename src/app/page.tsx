@@ -10,6 +10,7 @@ import {
   Database,
   Inbox,
   Mountain,
+  RefreshCw,
   Sparkles,
   Table2,
   Workflow,
@@ -51,6 +52,8 @@ export default function DashboardPage() {
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
   const [seeding, setSeeding] = useState(false);
+  const [syncing, setSyncing] = useState(false);
+  const [syncBanner, setSyncBanner] = useState<string | null>(null);
 
   const load = async () => {
     setLoading(true);
@@ -59,8 +62,51 @@ export default function DashboardPage() {
     setLoading(false);
   };
 
+  const runSyncAll = async (staleOnly: boolean) => {
+    setSyncing(true);
+    try {
+      const res = await fetch("/api/sync-all", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ staleOnly }),
+      });
+      if (res.ok) {
+        const d = (await res.json()) as {
+          configuredCount: number;
+          syncedCount: number;
+          errorCount: number;
+          results: Array<{ label: string; status: string; message: string }>;
+        };
+        if (d.syncedCount > 0) {
+          const summary = d.results
+            .filter((r) => r.status === "ok")
+            .map((r) => `${r.label}: ${r.message}`)
+            .join(" · ");
+          setSyncBanner(summary);
+          await load();
+        } else if (!staleOnly) {
+          if (d.configuredCount === 0) {
+            setSyncBanner("No pull connectors configured yet. Add secrets in Integrations.");
+          } else if (d.errorCount > 0) {
+            const errs = d.results
+              .filter((r) => r.status === "error")
+              .map((r) => `${r.label}: ${r.message}`)
+              .join(" · ");
+            setSyncBanner(errs);
+          } else {
+            setSyncBanner("All connected sources are already up to date.");
+          }
+        }
+      }
+    } finally {
+      setSyncing(false);
+    }
+  };
+
   useEffect(() => {
-    load();
+    load().then(() => {
+      runSyncAll(true);
+    });
   }, []);
 
   const handleSeed = async () => {
@@ -94,13 +140,21 @@ export default function DashboardPage() {
             </p>
           )}
         </div>
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            onClick={() => runSyncAll(false)}
+            disabled={syncing}
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-200 bg-white text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+          >
+            <RefreshCw className={`w-4 h-4 text-slate-500 ${syncing ? "animate-spin" : ""}`} />
+            {syncing ? "Syncing..." : "Sync All"}
+          </button>
           <Link
-            href="/integrations"
+            href="/inbox"
             className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-200 bg-white text-sm font-medium text-slate-700 hover:bg-slate-50"
           >
-            <Database className="w-4 h-4 text-slate-500" />
-            Sync Google Sheet
+            <Inbox className="w-4 h-4 text-slate-500" />
+            Drop Meeting Notes
           </Link>
           <Link
             href="/l10"
@@ -111,6 +165,18 @@ export default function DashboardPage() {
           </Link>
         </div>
       </div>
+
+      {syncBanner && (
+        <div className="rounded-lg bg-indigo-50 border border-indigo-200 px-4 py-2.5 text-xs text-indigo-900 font-medium flex items-center justify-between gap-2">
+          <span>{syncBanner}</span>
+          <button
+            onClick={() => setSyncBanner(null)}
+            className="text-indigo-500 hover:text-indigo-800 text-xs font-semibold"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
 
       {data.isEmpty && (
         <div className="rounded-xl border border-indigo-200 bg-indigo-50/70 p-6 flex flex-wrap items-center justify-between gap-4">
