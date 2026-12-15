@@ -1,9 +1,6 @@
 import { privateJson, requireTeamViewer } from "@/lib/auth";
 import { sql } from "@/lib/db";
-import {
-  syncCommandCenterMetrics,
-  syncHubSpotMetrics,
-} from "@/lib/integrations/busesforsale";
+import { syncHubSpotMetrics } from "@/lib/integrations/busesforsale";
 import {
   syncGmailMessages,
   syncJiraIssues,
@@ -94,9 +91,6 @@ export async function POST(request: Request) {
     let message = "";
     if (provider === "hubspot") {
       const res = await syncHubSpotMetrics();
-      message = res.message;
-    } else if (provider === "command_center") {
-      const res = await syncCommandCenterMetrics();
       message = res.message;
     } else if (provider === "google_sheets") {
       const sheetId =
