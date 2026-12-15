@@ -1,7 +1,6 @@
 import { privateJson, requireTeamViewer } from "@/lib/auth";
 import { sql } from "@/lib/db";
 import {
-  syncCommandCenterMetrics,
   syncHubSpotMetrics,
 } from "@/lib/integrations/busesforsale";
 import {
@@ -22,7 +21,6 @@ const STALE_MS = 60 * 60 * 1000; // 60 minutes
 
 const PULL_PROVIDERS = new Set([
   "hubspot",
-  "command_center",
   "slack",
   "email",
   "google_sheets",
@@ -87,8 +85,6 @@ export async function POST(request: Request) {
         let message = "";
         if (s.provider === "hubspot") {
           message = (await syncHubSpotMetrics()).message;
-        } else if (s.provider === "command_center") {
-          message = (await syncCommandCenterMetrics()).message;
         } else if (s.provider === "slack") {
           const channels = Array.isArray(settings.ingestChannels)
             ? (settings.ingestChannels as string[])

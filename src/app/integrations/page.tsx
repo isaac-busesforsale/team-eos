@@ -145,7 +145,6 @@ export default function IntegrationsPage() {
           const cfg = configs.find((c) => c.provider === s.provider);
           const syncable = [
             "hubspot",
-            "command_center",
             "google_sheets",
             "slack",
             "email",
@@ -207,38 +206,6 @@ export default function IntegrationsPage() {
             </div>
           );
         })}
-      </div>
-
-      {/* Command Center API Contract for Neal */}
-      <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-3">
-        <div>
-          <h2 className="font-semibold text-slate-900">
-            Command Center Read-Only Endpoint Contract (for Neal&apos;s Team)
-          </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Expose one read-only JSON endpoint on Command Center, then add{" "}
-            <code className="bg-slate-100 px-1 py-0.5 rounded">COMMAND_CENTER_API_URL</code>{" "}
-            and{" "}
-            <code className="bg-slate-100 px-1 py-0.5 rounded">COMMAND_CENTER_API_KEY</code>{" "}
-            in App Secrets. Clicking <strong>Sync Now</strong> on the Command Center card above will pull these metrics straight into your Scorecard.
-          </p>
-        </div>
-        <pre className="rounded-lg bg-slate-950 text-slate-100 p-4 text-xs overflow-x-auto">{`GET /api/eos/metrics
-Authorization: Bearer <COMMAND_CENTER_API_KEY>
-
-{
-  "as_of": "2026-12-14",
-  "week_start": "2026-12-14",
-  "metrics": [
-    { "key": "high_intent_visitors", "value": 23161 },
-    { "key": "purchase_inquiries", "value": 2666 },
-    { "key": "first_proposal_closed_won", "value": 12 },
-    { "key": "gross_profit_ytd", "value": 2342567 },
-    { "key": "returning_referred_sqls", "value": 21 },
-    { "key": "aged_inventory_180_plus", "value": 55 },
-    { "key": "sales_ready_rate_pct", "value": 54.0 }
-  ]
-}`}</pre>
       </div>
 
       {/* Google Sheet Pre-wired Config + CSV Importer */}

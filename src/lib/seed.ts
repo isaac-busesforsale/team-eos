@@ -61,12 +61,6 @@ export async function ensureIntegrationDefaults(): Promise<void> {
       },
     },
     {
-      provider: "command_center",
-      settings: {
-        endpointPath: "/api/eos/metrics",
-      },
-    },
-    {
       provider: "google_sheets",
       settings: {
         spreadsheetId: DEFAULT_GOOGLE_SHEET_ID,
