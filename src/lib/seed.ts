@@ -205,6 +205,7 @@ export async function seedSampleData(): Promise<{ seeded: boolean }> {
     { name: "Darius", email: "darius@busesforsale.com", role_title: "Operations" },
     { name: "Neal", email: "neal@busesforsale.com", role_title: "Technology" },
     { name: "Sal", email: "sal@busesforsale.com", role_title: "Sales Manager" },
+    { name: "Amanda", email: "amanda@busesforsale.com", role_title: "Team Member" },
   ];
 
   const memberIds: number[] = [];
@@ -215,7 +216,7 @@ export async function seedSampleData(): Promise<{ seeded: boolean }> {
     );
     memberIds.push(rows[0].id);
   }
-  const [isaac, george, corey, darius, neal, sal] = memberIds;
+  const [isaac, george, corey, darius, neal, sal, amanda] = memberIds;
 
   // V/TO
   await sql(
@@ -468,7 +469,7 @@ export async function seedSampleData(): Promise<{ seeded: boolean }> {
       title: "Who owns the various market shares of our industry; any learnings",
       owner_id: isaac,
       is_company_rock: false,
-      status: "on_track",
+      status: "off_track",
       measurable_outcome: "Market share analysis completed by Jan 6 (convert to to-do at Q1 reset).",
       milestones: [],
       due_date: "2027-01-06",
@@ -656,6 +657,13 @@ export async function seedSampleData(): Promise<{ seeded: boolean }> {
       owner_id: george,
       source: "manual",
     },
+    {
+      title: "Tracking finance deals and dealer participation",
+      description: "12/10: how to track funding sources and expected revenue.",
+      rank: 11,
+      owner_id: george,
+      source: "manual",
+    },
   ];
 
   let firstIssueId: number | null = null;
@@ -717,21 +725,23 @@ export async function seedSampleData(): Promise<{ seeded: boolean }> {
     )
   )[0].id;
 
-  // Active To-Dos (from To-Dos tab, 12/8)
+  // Active To-Dos (from To-Dos tab, 12/15)
   const todoSeeds = [
     { title: "Work the at-risk deal list, starting with Liam's stalled deals (George calls, rep listens)", owner_id: george, due: "2026-12-01", done: false },
-    { title: "Send the warrantiable bus groups (~5) to Corey", owner_id: george, due: "2026-12-11", done: false },
+    { title: "Send the warrantiable bus groups (~5) to Corey", owner_id: george, due: "2026-12-11", done: true },
     { title: "Make offer thumbnails for the warrantiable groups and A/B test them", owner_id: corey, due: "2026-12-15", done: false },
     { title: "Train the sales team on the warranty product", owner_id: george, due: "2026-12-14", done: false },
-    { title: "Review the financing flow and move away from JR Capital", owner_id: george, due: "2026-12-04", done: false },
+    { title: "Review the financing flow and move away from JR Capital", owner_id: george, due: "2026-12-15", done: false },
     { title: "Write the 10-step merchandising handoff for the new inventory merchandiser (Tyrone)", owner_id: george, due: "2026-12-15", done: false },
-    { title: "Finalize the new aged-inventory (180+ day) Rock metric", owner_id: corey, due: "2026-12-01", done: true },
+    { title: "Finalize the new aged-inventory (180+ day) Rock metric", owner_id: corey, due: "2026-12-15", done: false },
     { title: "Put the Nine-Signal Scorecard in this tracker with the first week of data", owner_id: neal, due: "2026-12-07", done: true },
-    { title: "Send Neal feedback on the SLAs and measures you own (Nine-Signal doc)", owner_id: isaac, due: "2026-12-03", done: false },
+    { title: "Send Neal feedback on the SLAs and measures you own (Nine-Signal doc)", owner_id: isaac, due: "2026-12-03", done: true },
     { title: "Update the master Accountability Chart with the Vision Building edits", owner_id: darius, due: "2026-12-07", done: true },
     { title: "Draft the Sell Your Bus marketplace business plan (Q1 2027) and share with the team", owner_id: isaac, due: "2026-12-31", done: false },
     { title: "Prepare for Vision Building Part 2 (3-Year Picture, 1-Year Plan, Q1 Rocks)", owner_id: isaac, due: "2027-01-06", done: false },
     { title: "Run the People Analyzer on your full team against D.R.E.A.M.", owner_id: isaac, due: "2027-01-06", done: false },
+    { title: "Read Traction before Vision Building Day 1 (parked)", owner_id: isaac, due: "2026-12-31", done: false },
+    { title: "Set the deal-size threshold for when reps hand a deal to George (parked)", owner_id: sal, due: "2026-12-21", done: false },
   ];
 
   for (let i = 0; i < todoSeeds.length; i++) {
